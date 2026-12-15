@@ -4,6 +4,8 @@
 
 Lore turns your raw documents into a web of linked markdown pages, written and kept up to date by a team of LLM agents. It then builds a graph from those pages, so it can answer questions that need several connected facts. Everything runs in your terminal, and the same engine will power a web interface later.
 
+> **Status: early planning.** The design and the agent rulebook ([`AGENTS.md`](AGENTS.md)) are written. The code is not yet. Commands, tools and layout below describe the planned v0.1, and may change.
+
 ---
 
 ## Why Lore
@@ -43,6 +45,8 @@ raw sources ──► ingest crew ──► markdown wiki (git) ──► graph 
 
 Lore is a modular monolith. Agents never touch files or the graph directly. They call **MCP servers**, and each agent gets only the tools it needs.
 
+![Lore architecture: interfaces, application API, LangGraph agent layer, three MCP servers, and storage](docs/architecture.svg)
+
 | Layer | What it is |
 |---|---|
 | Interfaces | Terminal CLI (Typer) and TUI (Textual) first, web UI later on the same API |
@@ -80,6 +84,7 @@ raw/            immutable source documents
 wiki/           sources, entities, concepts, communities, answers
 .wiki/          derived graph index and embeddings (rebuildable)
 AGENTS.md       the schema and rules every agent follows
+docs/           diagrams and design notes
 src/lore_wiki/  application code
 ```
 
